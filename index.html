@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Planejamento · SATE/UECE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --page:   #F4F6F9;
+  --white:  #FFFFFF;
+  --navy:   #0C1F3D;
+  --blue:   #2563EB;
+  --blue-h: #1D4ED8;
+  --blue-lt:#EBF2FF;
+  --blue-bd:#BFDBFE;
+
+  --ink:    #0F172A;
+  --ink2:   #1E293B;
+  --ink3:   #475569;
+  --ink4:   #94A3B8;
+  --ink5:   #CBD5E1;
+  --ink6:   #E2E8F0;
+  --ink7:   #F1F5F9;
+  --ink8:   #F8FAFC;
+
+  --ok:     #059669; --ok-lt:#ECFDF5; --ok-bd:#6EE7B7;
+  --warn:   #D97706; --warn-lt:#FFFBEB; --warn-bd:#FDE68A;
+  --err:    #DC2626; --err-lt:#FEF2F2; --err-bd:#FECACA;
+
+  /* Zona de simulação do sistema */
+  --sys-frame: #0C1F3D;
+  --sys-bg:    #F0F5FF;
+  --sys-bd:    #C7D9FF;
+  --sys-inner: #FFFFFF;
+
+  --r1:4px; --r2:8px; --r3:12px; --r4:16px; --r5:20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.09),0 4px 8px rgba(0,0,0,.05);
+  --ease: .18s cubic-bezier(.4,0,.2,1);
+}
+
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--page);
+  color:var(--ink3);
+  font-size:14px;
+  line-height:1.65;
+  min-height:100vh;
+}
+
+/* ════════════ HERO ════════════ */
+.hero-wrap{
+  padding:20px 20px 0;
+  background:var(--page);
+}
+.hero{
+  background:var(--navy);
+  position:relative;
+  overflow:hidden;
+  padding:60px 40px 28px;
+  border-radius:24px;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,.08) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 80% at 60% 50%,black 0%,transparent 80%);
+}
+.hero-glow{
+  position:absolute;right:-60px;top:-60px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.22) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;left:-100px;bottom:-120px;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(15,40,80,.6) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-in{
+  position:relative;z-index:1;
+  max-width:760px;margin:0 auto;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.6);
+  font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;
+  padding:6px 14px;border-radius:20px;
+  margin-bottom:28px;
+}
+.hero-tag i{font-size:12px;color:rgba(255,255,255,.5)}
+.hero h1{
+  font-size:clamp(26px,4.5vw,42px);
+  font-weight:800;color:#fff;
+  letter-spacing:-1px;line-height:1.12;
+  margin-bottom:16px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,#60A5FA,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  font-size:15px;color:rgba(255,255,255,.5);
+  line-height:1.7;max-width:520px;
+  margin-bottom:40px;font-weight:400;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:10px;
+}
+.hero-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r3);
+  padding:10px 16px;
+}
+.hero-pill-val{
+  font-size:16px;font-weight:800;color:#fff;
+  line-height:1;letter-spacing:-.3px;
+}
+.hero-pill-lbl{
+  font-size:11px;color:rgba(255,255,255,.4);
+  font-weight:500;line-height:1.3;
+  max-width:90px;
+}
+
+/* ════════════ PROGRESS BAR ════════════ */
+.prog-shell{
+  margin-top:32px;
+  padding:0;
+  z-index:1;
+}
+.prog-track{
+  height:4px;
+  background:rgba(255,255,255,.15);
+  border-radius:4px;
+  overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  background:var(--blue);
+  border-radius:4px;
+  width:12.5%;
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ════════════ TAB BAR ════════════ */
+.tab-bar{
+  background:var(--white);
+  border:1px solid var(--ink6);
+  border-radius:16px;
+  position:sticky;top:12px;z-index:300;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  margin:14px 20px 0;
+}
+.tab-row{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  max-width:1000px;margin:0 auto;padding:0 20px;
+}
+.tab-row::-webkit-scrollbar{display:none}
+
+.tb{
+  display:flex;align-items:center;gap:8px;
+  padding:0 16px;height:50px;
+  font-size:13px;font-weight:500;
+  color:var(--ink4);
+  white-space:nowrap;flex-shrink:0;
+  border:none;background:none;
+  cursor:pointer;
+  border-bottom:2.5px solid transparent;
+  transition:color var(--ease),border-color var(--ease);
+  font-family:inherit;
+}
+.tb:hover{color:var(--ink2)}
+.tb.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+.tb.done{color:var(--ink5)}
+.tb-num{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:800;flex-shrink:0;
+  background:var(--ink7);color:var(--ink4);
+  transition:all var(--ease);
+}
+.tb.on  .tb-num{background:var(--blue);color:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.tb.done .tb-num{background:var(--ok-lt);color:var(--ok);border:1.5px solid var(--ok-bd)}
+
+/* ════════════ LAYOUT ════════════ */
+.shell{max-width:860px;margin:0 auto;padding:44px 28px 80px}
+
+.pane{display:none}
+.pane.on{display:block;animation:fadein .22s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════ STEP DOTS ════════════ */
+.step-dots{display:flex;align-items:center;gap:5px;margin-bottom:32px}
+.sd{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ink6);cursor:pointer;
+  transition:all .2s;
+}
+.sd.on{width:20px;border-radius:3.5px;background:var(--blue)}
+.sd.done{background:var(--ok)}
+
+/* ════════════ SECTION HEADER ════════════ */
+.pg-eyebrow{
+  font-size:11px;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.8px;
+  margin-bottom:6px;display:flex;align-items:center;gap:7px;
+}
+.pg-eyebrow::before{
+  content:'';width:16px;height:2.5px;
+  background:linear-gradient(90deg,var(--blue),#8B5CF6);
+  border-radius:2px;display:inline-block;
+}
+.pg-title{
+  font-size:26px;font-weight:800;color:var(--ink);
+  letter-spacing:-.6px;line-height:1.15;margin-bottom:10px;
+}
+.pg-desc{
+  font-size:14px;color:var(--ink4);line-height:1.7;
+  max-width:560px;margin-bottom:32px;font-weight:400;
+}
+
+/* ════════════ ZONA DE APRENDIZADO ════════════ */
+/* Accordions, callouts, highlights ficam aqui — visual branco limpo */
+
+.learn-block{
+  background:var(--white);
+  border:1px solid var(--ink6);
+  border-radius:var(--r5);
+  margin-bottom:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 20px;background:transparent;
+  font-size:13.5px;font-weight:600;color:var(--ink2);text-align:left;
+  border:none;cursor:pointer;font-family:inherit;
+  transition:background var(--ease);
+}
+.acc-btn:hover{background:var(--ink8)}
+.acc-left{display:flex;align-items:center;gap:10px}
+.acc-icon{
+  width:32px;height:32px;border-radius:var(--r2);
+  background:var(--ink7);color:var(--ink4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+  transition:all var(--ease);
+}
+.acc-btn.op .acc-icon{background:var(--blue-lt);color:var(--blue)}
+.acc-chev{font-size:11px;color:var(--ink5);transition:transform .2s;flex-shrink:0}
+.acc-btn.op .acc-chev{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1)}
+.acc-body.op{max-height:1400px}
+.acc-content{
+  padding:0 20px 20px 62px;
+  font-size:13.5px;color:var(--ink3);line-height:1.75;
+  border-top:1px solid var(--ink7);
+  padding-top:16px;
+}
+.acc-content strong{font-weight:700;color:var(--ink2)}
+.acc-content ul{padding-left:18px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.acc-content li{list-style:disc}
+.acc-content p+p{margin-top:10px}
+.acc-note{
+  margin-top:14px;padding:12px 14px;
+  background:var(--warn-lt);border:1px solid var(--warn-bd);
+  border-radius:var(--r2);font-size:12.5px;color:var(--warn);
+}
+
+/* ════════════ CALLOUT BANNER ════════════ */
+.callout{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 18px;border-radius:var(--r3);
+  font-size:13px;line-height:1.6;margin-bottom:16px;
+}
+.callout i{font-size:15px;flex-shrink:0;margin-top:1px}
+.callout strong{font-weight:700}
+.c-info{background:var(--blue-lt);border:1px solid var(--blue-bd);color:#1E40AF}
+.c-warn{background:var(--warn-lt);border:1px solid var(--warn-bd);color:var(--warn)}
+.c-err {background:var(--err-lt); border:1px solid var(--err-bd); color:var(--err)}
+.c-ok  {background:var(--ok-lt);  border:1px solid var(--ok-bd);  color:var(--ok)}
+
+/* ════════════ DARK CALLOUT ════════════ */
+.hl{
+  background:var(--navy);
+  border-radius:var(--r5);
+  padding:22px 24px;
+  display:flex;align-items:flex-start;gap:18px;
+  margin-bottom:24px;
+}
+.hl-icon{
+  width:44px;height:44px;flex-shrink:0;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:rgba(255,255,255,.75);
+}
+.hl-t{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;letter-spacing:-.1px}
+.hl-d{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.65}
+.hl-d strong{color:rgba(255,255,255,.75);font-weight:600}
+
+/* ════════════ DIVISOR DE ZONA ════════════ */
+/* Separa visualmente a parte de "aprender" da parte "simular" */
+.zone-divider{
+  display:flex;align-items:center;gap:14px;
+  margin:36px 0 20px;
+}
+.zone-divider::before,.zone-divider::after{
+  content:'';flex:1;height:1px;background:var(--ink6);
+}
+.zone-label{
+  display:flex;align-items:center;gap:7px;
+  font-size:10.5px;font-weight:700;
+  color:var(--ink4);letter-spacing:.7px;text-transform:uppercase;
+  white-space:nowrap;flex-shrink:0;
+}
+.zone-label i{font-size:12px}
+
+/* ════════════ ZONA DE SIMULAÇÃO DO SISTEMA ════════════ */
+/* Frame que simula a interface real do SATE */
+.sys-frame{
+  background:var(--white);
+  border:1.5px solid var(--ink6);
+  border-radius:var(--r5);
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+  margin-bottom:24px;
+}
+/* Topo do frame — barra do "sistema" */
+.sys-topbar{
+  background:var(--navy);
+  padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sys-topbar-left{display:flex;align-items:center;gap:10px}
+.sys-badge{
+  width:26px;height:26px;border-radius:var(--r2);
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;
+  flex-shrink:0;
+}
+.sys-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:-.1px}
+.sys-chip{
+  font-size:10px;font-weight:700;color:rgba(255,255,255,.5);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  padding:3px 9px;border-radius:10px;letter-spacing:.5px;text-transform:uppercase;
+}
+/* Corpo do sistema */
+.sys-body{
+  background:var(--sys-bg);
+  padding:24px;
+}
+/* Seção interna (branca) dentro do sistema */
+.sys-section{
+  background:var(--sys-inner);
+  border:1px solid var(--sys-bd);
+  border-radius:var(--r4);
+  padding:22px;
+  margin-bottom:16px;
+}
+.sys-section:last-child{margin-bottom:0}
+.sys-section-title{
+  font-size:11px;font-weight:700;color:#6B7280;
+  text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--ink6);
+  display:flex;align-items:center;gap:7px;
+}
+.sys-section-title i{font-size:12px;color:var(--blue)}
+
+/* Grid de formulário */
+.fg1{display:grid;gap:16px;grid-template-columns:1fr}
+.fg2{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.fg3{display:grid;gap:16px;grid-template-columns:1fr 1fr 1fr}
+.fg21{display:grid;gap:16px;grid-template-columns:2fr 1fr}
+.fc{display:flex;flex-direction:column;gap:5px}
+.full{grid-column:1/-1}
+
+/* Labels e inputs do sistema */
+.f-lbl{
+  font-size:10.5px;font-weight:700;
+  color:var(--ink4);text-transform:uppercase;letter-spacing:.55px;
+}
+.f-in{
+  display:flex;align-items:center;justify-content:space-between;
+  height:40px;padding:0 13px;
+  border:1px solid var(--ink5);border-radius:var(--r3);
+  background:var(--white);
+  font-size:13.5px;color:var(--ink2);
+  font-family:inherit;
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.f-in.ph{color:var(--ink5)}
+.f-in.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.f-in i{color:var(--ink5);font-size:13px}
+.f-ta{
+  width:100%;padding:11px 13px;
+  border:1px solid var(--ink5);border-radius:var(--r3);
+  background:var(--white);
+  font-size:13.5px;color:var(--ink2);font-family:inherit;
+  line-height:1.65;resize:none;min-height:80px;
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.f-ta.ph{color:var(--ink5)}
+.f-ta:focus,.f-in:focus-within{
+  outline:none;border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* Bloco de avaliação dentro do sistema */
+.sys-eval{
+  background:var(--sys-inner);
+  border:1px solid var(--sys-bd);
+  border-radius:var(--r4);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.sys-eval-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;
+  background:var(--white);
+  border-bottom:1px solid var(--sys-bd);
+}
+.sys-eval-tag{
+  display:flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;color:var(--navy);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.sys-eval-tag i{font-size:13px;color:var(--blue)}
+.sys-eval-del{font-size:11.5px;font-weight:600;color:var(--err);cursor:pointer;transition:opacity var(--ease)}
+.sys-eval-del:hover{opacity:.65}
+.sys-eval-bd{padding:18px}
+.sys-note{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:11px 14px;border-radius:var(--r2);
+  font-size:12.5px;line-height:1.6;margin-top:14px;
+}
+.sys-note i{font-size:13px;margin-top:1px;flex-shrink:0}
+.sn-blue  {background:var(--blue-lt);border:1px solid var(--blue-bd);color:#1E40AF}
+.sn-amber {background:var(--warn-lt);border:1px solid var(--warn-bd);color:var(--warn)}
+.sn-red   {background:var(--err-lt); border:1px solid var(--err-bd); color:var(--err)}
+
+/* Botão de imagem */
+.img-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:#0369A1;
+  background:#F0F9FF;border:1px dashed #7DD3FC;
+  padding:7px 13px;border-radius:var(--r2);
+  font-family:inherit;cursor:default;
+}
+.img-hint{font-size:11.5px;color:var(--ink5);font-style:italic}
+
+/* ════════════ RESOURCE CARDS (Moodle style) ════════════ */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.rc{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px;
+  background:var(--white);border:1.5px solid var(--ink6);border-radius:var(--r5);
+  box-shadow:var(--shadow-sm);
+  transition:border-color var(--ease),box-shadow var(--ease),transform var(--ease);
+}
+.rc:hover{border-color:#93C5FD;box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.ri{
+  width:46px;height:46px;border-radius:var(--r3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:#3B5BDB;color:#fff;
+  box-shadow:0 3px 8px rgba(59,91,219,.28);
+}
+.rn{font-size:13.5px;font-weight:700;color:#1D4ED8;margin-bottom:3px;line-height:1.3}
+.rd{font-size:12px;color:var(--ink4);line-height:1.5}
+
+/* ════════════ ACTIVITY ROWS (Moodle style) ════════════ */
+.ar{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 16px;
+  background:var(--white);border:1.5px solid var(--ink6);border-radius:var(--r5);
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.ar:hover{border-color:#93C5FD;box-shadow:var(--shadow-md)}
+.ai{
+  width:46px;height:46px;border-radius:var(--r3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:#3B5BDB;color:#fff;
+  box-shadow:0 3px 8px rgba(59,91,219,.28);
+}
+.an{font-size:13.5px;font-weight:700;color:#1D4ED8;flex:1}
+.am{font-size:12px;color:var(--ink5)}
+
+/* Chips */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:700;
+  padding:4px 11px;border-radius:20px;flex-shrink:0;
+}
+.ck{background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7}
+.cp{background:var(--ink7);color:var(--ink4);border:1px solid var(--ink5)}
+.cw{background:var(--warn-lt);color:var(--warn);border:1px solid var(--warn-bd)}
+
+/* ID chips */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.id-chip{
+  display:inline-flex;align-items:center;
+  font-size:12px;font-weight:600;
+  color:var(--ink2);background:var(--ink7);
+  border:1px solid var(--ink5);
+  padding:5px 13px;border-radius:20px;
+  transition:all var(--ease);cursor:default;
+}
+.id-chip:hover{background:var(--ink6);border-color:var(--ink4)}
+
+/* ════════════ PRAZOS ════════════ */
+.prazos{
+  display:flex;flex-wrap:wrap;
+  border:1.5px solid var(--ink6);border-radius:var(--r5);
+  overflow:hidden;margin-bottom:28px;
+  background:var(--white);box-shadow:var(--shadow-sm);
+}
+.pz{
+  flex:1;min-width:140px;
+  padding:20px 22px;
+  border-right:1px solid var(--ink6);
+}
+.pz:last-child{border-right:none}
+.pz-val{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.8px;line-height:1;margin-bottom:5px}
+.pz-unit{font-size:12px;font-weight:500;color:var(--ink4);margin-left:2px}
+.pz-lbl{font-size:12px;color:var(--ink4);line-height:1.4}
+
+/* ════════════ FORMULAS ════════════ */
+.fbox{
+  border:1px solid var(--ink6);border-radius:var(--r4);
+  padding:16px 18px;margin-bottom:10px;
+  background:var(--white);box-shadow:var(--shadow-sm);
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.fbox:hover{border-color:var(--blue-bd);box-shadow:var(--shadow-md)}
+.fbox-lbl{font-size:10px;font-weight:700;color:var(--ink5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.fbox-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;font-weight:600;color:var(--navy);
+  background:var(--ink8);border:1px solid var(--ink6);
+  padding:9px 13px;border-radius:var(--r2);margin-bottom:7px;
+}
+.fbox-desc{font-size:12.5px;color:var(--ink4)}
+
+/* Weight grid */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}
+.wc{
+  background:var(--ink8);border:1px solid var(--ink6);
+  border-radius:var(--r4);padding:18px;text-align:center;
+}
+.wc-pct{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-1.5px;line-height:1}
+.wc-name{font-size:12px;font-weight:600;color:var(--ink3);margin-top:4px}
+.wc-sub{font-size:11px;color:var(--ink5);margin-top:2px}
+
+/* ════════════ TIMELINE ════════════ */
+.tl{position:relative;padding-left:24px;margin-top:6px}
+.tl::before{
+  content:'';position:absolute;left:6px;top:6px;bottom:6px;
+  width:2px;background:var(--ink6);border-radius:1px;
+}
+.tl-i{position:relative;padding:0 0 22px 22px}
+.tl-i::before{
+  content:'';position:absolute;left:-18px;top:5px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--white);border:2.5px solid var(--ink5);
+  transition:all .15s;
+}
+.tl-i.done::before{background:var(--ok);border-color:var(--ok)}
+.tl-i.now::before{
+  background:var(--blue);border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+.tl-d{font-size:11px;font-weight:700;color:var(--ink5);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.tl-l{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.tl-s{font-size:12px;color:var(--ink5);margin-top:2px}
+
+/* ════════════ FREQUÊNCIA ════════════ */
+.freq-box{border:1px solid var(--ink6);border-radius:var(--r4);overflow:hidden;margin-bottom:20px;background:var(--white)}
+.freq-hd{
+  display:grid;grid-template-columns:200px 120px 1fr 44px;gap:12px;
+  background:var(--ink8);padding:11px 18px;border-bottom:1px solid var(--ink6);
+  font-size:10px;font-weight:700;color:var(--ink5);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.freq-row{
+  display:grid;grid-template-columns:200px 120px 1fr 44px;gap:12px;
+  padding:12px 18px;border-bottom:1px solid var(--ink6);align-items:center;
+  transition:background var(--ease);
+}
+.freq-row:last-child{border-bottom:none}
+.freq-row:hover{background:var(--ink8)}
+.fcell{
+  display:flex;align-items:center;gap:6px;
+  height:38px;padding:0 12px;
+  border:1px solid var(--ink5);border-radius:var(--r3);
+  background:var(--white);font-size:13px;color:var(--ink3);
+}
+.fcell.ph{color:var(--ink5)}
+.fcell.hi{border-color:var(--blue-bd);background:var(--blue-lt);color:var(--ink2);font-weight:700}
+.fcell i{color:var(--ink5);font-size:12px}
+.freq-del{color:var(--ink5);font-size:14px;text-align:center;cursor:pointer;transition:color var(--ease)}
+.freq-del:hover{color:var(--err)}
+.freq-ft{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-top:1px solid var(--ink6);flex-wrap:wrap;gap:10px;
+  background:var(--ink8);
+}
+
+/* ════════════ BUTTONS ════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:10px 20px;border-radius:var(--r3);
+  border:none;cursor:pointer;
+  transition:all var(--ease);letter-spacing:-.1px;
+}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:var(--blue-h);box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn-g{background:var(--white);color:var(--ink2);border:1.5px solid var(--ink5)}
+.btn-g:hover{background:var(--ink7);border-color:var(--ink4)}
+.btn-add{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12.5px;font-weight:700;
+  color:var(--blue);background:var(--blue-lt);border:1.5px solid var(--blue-bd);
+  padding:8px 15px;border-radius:var(--r3);cursor:pointer;
+  transition:all var(--ease);
+}
+.btn-add:hover{background:var(--blue-bd)}
+.btn-del{
+  font-size:12px;font-weight:700;color:var(--err);
+  background:none;border:none;cursor:pointer;font-family:inherit;
+  transition:opacity var(--ease);
+}
+.btn-del:hover{opacity:.65}
+.nav-row{display:flex;gap:10px;justify-content:flex-end;margin-top:36px;flex-wrap:wrap}
+.sec-h{font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:-.2px;margin:28px 0 14px}
+
+/* ════════════ RESPONSIVE ════════════ */
+@media(max-width:700px){
+  .hero{padding:36px 20px 44px}
+  .shell{padding:28px 16px 60px}
+  .fg2,.fg3,.fg21{grid-template-columns:1fr}
+  .rg{grid-template-columns:1fr}
+  .wg{grid-template-columns:1fr 1fr}
+  .prazos{flex-direction:column}
+  .pz{border-right:none;border-bottom:1px solid var(--ink6)}
+  .pz:last-child{border-bottom:none}
+  .tab-row{padding:0 12px}
+  .tb{padding:0 11px;font-size:12.5px}
+  .hero-pills{flex-direction:column}
+  .freq-hd,.freq-row{grid-template-columns:1fr 80px 1fr 36px}
+}
+@media(max-width:400px){
+  .hero h1{font-size:22px}
+  .wg{grid-template-columns:1fr}
+  .pg-title{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero-wrap">
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-in">
+    <div class="hero-tag">
+      <i class="fa-solid fa-graduation-cap"></i>
+      Sistema SATE · UECE
+    </div>
+    <h1>Guia de Planejamento<br>de <span>Disciplina no AVA</span></h1>
+    <p class="hero-desc">Passo a passo para configurar sua sala virtual corretamente. Siga cada etapa em ordem — cada aba explica uma seção do formulário e mostra como preenchê-la no sistema.</p>
+
+  </div>
+
+  <div class="prog-shell">
+    <div class="prog-track"><div class="prog-fill" id="gbar"></div></div>
+  </div>
+
+</header>
+</div><!-- /hero-wrap -->
+
+<!-- ══════════ TABS ══════════ -->
+<nav class="tab-bar" aria-label="Etapas do planejamento">
+  <div class="tab-row" role="tablist">
+    <button class="tb on" role="tab" aria-selected="true"  onclick="go(0,this)"><span class="tb-num">1</span>Identificação</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(1,this)"><span class="tb-num">2</span>Material Didático</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(2,this)"><span class="tb-num">3</span>Módulos</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(3,this)"><span class="tb-num">4</span>Recursos</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(4,this)"><span class="tb-num">5</span>Avaliações</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(5,this)"><span class="tb-num">6</span>Cálculo de Notas</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(6,this)"><span class="tb-num">7</span>Frequência</button>
+    <button class="tb"    role="tab" aria-selected="false" onclick="go(7,this)"><span class="tb-num">8</span>Rascunho</button>
+  </div>
+</nav>
+
+<!-- ══════════ CONTEÚDO ══════════ -->
+<div class="shell">
+  <div class="step-dots" id="gdots" aria-hidden="true">
+    <div class="sd on"  onclick="go(0,getTabs()[0])"></div>
+    <div class="sd"     onclick="go(1,getTabs()[1])"></div>
+    <div class="sd"     onclick="go(2,getTabs()[2])"></div>
+    <div class="sd"     onclick="go(3,getTabs()[3])"></div>
+    <div class="sd"     onclick="go(4,getTabs()[4])"></div>
+    <div class="sd"     onclick="go(5,getTabs()[5])"></div>
+    <div class="sd"     onclick="go(6,getTabs()[6])"></div>
+    <div class="sd"     onclick="go(7,getTabs()[7])"></div>
+  </div>
+
+<!-- ═══ PANE 0 · IDENTIFICAÇÃO ═══ -->
+<div class="pane on" id="p0" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 1 de 8</div>
+  <h2 class="pg-title">Identificação do curso</h2>
+  <p class="pg-desc">Primeira seção do formulário. Define o cabeçalho oficial da disciplina no AVA e o período de vigência da sala.</p>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-circle-info"></i></span>Diretrizes de preenchimento</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      Preencha os campos <strong>exatamente como constam no PPC</strong> aprovado. Qualquer divergência com o documento pode gerar inconsistências no sistema acadêmico.
+      <ul>
+        <li>O campo <strong>Turma</strong> refere-se ao ano/semestre de ingresso do grupo no curso (ex: <em>2024.1</em>).</li>
+        <li>O campo <strong>Semestre da Disciplina</strong> é o semestre letivo vigente da oferta.</li>
+        <li>Em <strong>Nível do Curso</strong>, escolha entre <strong>Graduação</strong> ou <strong>Especialização</strong> — a lista de cursos muda conforme o nível.</li>
+        <li>Ao selecionar o <strong>Curso</strong>, as <strong>disciplinas já cadastradas</strong> daquele curso aparecem automaticamente para seleção.</li>
+        <li>As <strong>datas de início e fim</strong> geram toda a linha do tempo. Nenhuma atividade pode ter data fora desse intervalo.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">1</div>
+        <div class="sys-title">Identificação</div>
+      </div>
+      <div class="sys-chip">Seção 1/8</div>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-info-circle"></i>Dados da disciplina</div>
+        <div class="fg2" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Turma *</span><div class="f-in ph">Ex: 2024.2</div></div>
+          <div class="fc"><span class="f-lbl">Semestre da disciplina *</span><div class="f-in ph">Ex: 2026.1</div></div>
+        </div>
+        <div class="fg2" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Nível do curso *</span><div class="f-in ph">Selecione: Graduação ou Especialização <i class="fa-solid fa-chevron-down"></i></div></div>
+          <div class="fc"><span class="f-lbl">Curso *</span><div class="f-in ph">Selecione o nível primeiro <i class="fa-solid fa-chevron-down"></i></div></div>
+        </div>
+        <div class="fg21" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Disciplina *</span><div class="f-in ph">Selecione o curso primeiro <i class="fa-solid fa-chevron-down"></i></div></div>
+          <div class="fc"><span class="f-lbl">Carga horária (h) *</span><div class="f-in ph">Ex: 68</div></div>
+        </div>
+        <div class="fg1" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Polo(s)</span><div class="f-in ph">Informe os polos onde a disciplina será ofertada</div></div>
+        </div>
+        <div class="fg2">
+          <div class="fc"><span class="f-lbl">Data de início da disciplina *</span><div class="f-in ph">dd/mm/aaaa <i class="fa-regular fa-calendar"></i></div></div>
+          <div class="fc"><span class="f-lbl">Data de fim da disciplina *</span><div class="f-in ph">dd/mm/aaaa <i class="fa-regular fa-calendar"></i></div></div>
+        </div>
+        <div class="sys-note sn-blue" style="margin-top:18px">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Os campos <strong>Curso</strong> e <strong>Disciplina</strong> são encadeados: primeiro escolha o nível (Graduação ou Especialização), depois o curso, e as disciplinas daquele curso aparecerão automaticamente já cadastradas no sistema.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-p" onclick="go(1,getTabs()[1])">Próximo — Material Didático <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 1 · MATERIAL DIDÁTICO ═══ -->
+<div class="pane" id="p1" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 2 de 8</div>
+  <h2 class="pg-title">Material didático</h2>
+  <p class="pg-desc">Disponibilize a bibliografia oficial, links para o acervo institucional e um texto de acolhimento que contextualize a disciplina.</p>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-book"></i></span>Repositórios oficiais e referenciação</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      Use sempre fontes com acesso legal e ininterrupto para 100% dos alunos.
+      <ul>
+        <li><strong>EduCapes:</strong> portal aberto com objetos de aprendizagem do sistema UAB.</li>
+        <li><strong>Biblioteca Digital UECE:</strong> acesso garantido via autenticação institucional.</li>
+      </ul>
+      <div class="acc-note"><strong>Dica ABNT:</strong> inclua sempre edição e ano. Sem isso, alunos podem buscar versões desatualizadas — crítico em disciplinas com legislação revisada.</div>
+    </div></div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn" onclick="Acc(this)" aria-expanded="false">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-pen-nib"></i></span>Como escrever uma boa introdução</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body"><div class="acc-content">
+      <p>Na EaD, o texto de acolhimento humaniza a tela e reduz a ansiedade no primeiro acesso.</p>
+      <ul>
+        <li><strong>Saudação:</strong> tom cordial e inclusivo.</li>
+        <li><strong>Propósito:</strong> o "porquê" da disciplina e sua relevância prática.</li>
+        <li><strong>Dinâmica:</strong> como navegar — <em>"Inicie pelo Módulo, participe do fórum, atente-se aos prazos"</em>.</li>
+        <li><strong>Disponibilidade:</strong> canal de dúvidas e tempo de resposta da tutoria.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="hl">
+    <div class="hl-icon"><i class="fa-solid fa-list-check"></i></div>
+    <div>
+      <div class="hl-t">Checklist antes de preencher</div>
+      <div class="hl-d">
+        <strong>1.</strong> O link aponta para EduCapes ou Biblioteca Digital UECE?<br>
+        <strong>2.</strong> A referência está completa: Autor · Título · Edição · Ano?<br>
+        <strong>3.</strong> A ferramenta de Webconf foi selecionada para testes prévios?
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">2</div>
+        <div class="sys-title">Material Didático</div>
+      </div>
+      <div class="sys-chip">Seção 2/7</div>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-link"></i>Acervo e referência</div>
+        <div class="fg1" style="margin-bottom:0">
+          <div class="fc"><span class="f-lbl">Link do livro (EduCapes / Biblioteca Digital UECE)</span><div class="f-in ph">Cole o link do livro disponível no acervo institucional...</div></div>
+          <div class="fc"><span class="f-lbl">Referência bibliográfica *</span><textarea class="f-ta ph" rows="2">SOBRENOME, Nome. Título do livro. Edição. Local: Editora, Ano.</textarea></div>
+          <div class="fc"><span class="f-lbl">Material adicional</span><textarea class="f-ta ph" rows="2">Artigos, links de vídeos, slides, podcasts, documentos complementares...</textarea></div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-feather"></i>Introdução à disciplina</div>
+        <div class="fg1" style="margin-bottom:0">
+          <div class="fc"><span class="f-lbl">Texto de boas-vindas *</span><textarea class="f-ta ph" rows="4">Caro(a) aluno(a), seja bem-vindo(a) à disciplina...</textarea></div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-video"></i>Webconf</div>
+        <div class="fc" style="max-width:320px">
+          <span class="f-lbl">Sala virtual</span>
+          <div class="f-in">Ferramenta Padrão (Moodle) <i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="sys-note sn-red" style="margin-top:16px">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span><strong>Direitos Autorais:</strong> reprodução não autorizada é vedada por lei. Use fontes com licença aberta ou do acervo institucional.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(0,getTabs()[0])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(2,getTabs()[2])">Próximo — Módulos <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 2 · MÓDULOS ═══ -->
+<div class="pane" id="p2" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 3 de 8</div>
+  <h2 class="pg-title">Módulos de conteúdo</h2>
+  <p class="pg-desc">Organize o curso em unidades temáticas. Cada módulo recebe título, texto introdutório e os recursos que os alunos acessarão naquela etapa.</p>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-layer-group"></i></span>Como estruturar os módulos</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      Cada módulo representa uma <strong>semana ou unidade temática</strong>. Nomeie claramente — ex: <em>Unidade I — Fundamentos</em> — e escreva um texto introdutório com os objetivos de aprendizagem: o que o aluno vai estudar, que habilidade desenvolverá e como isso conecta ao restante do curso.
+    </div></div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">M</div>
+        <div class="sys-title">Módulo 1</div>
+      </div>
+      <button class="btn-del" style="font-size:11px">Remover módulo</button>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-heading"></i>Conteúdo do módulo</div>
+        <div class="fg1">
+          <div class="fc"><span class="f-lbl">Título do módulo *</span><div class="f-in active">Unidade I — Fundamentos da Didática</div></div>
+          <div class="fc"><span class="f-lbl">Conteúdo introdutório *</span>
+            <textarea class="f-ta" rows="3">Nesta unidade você conhecerá os fundamentos históricos e conceituais da Didática. Ao final, espera-se que identifique as principais correntes pedagógicas e as relacione à prática docente.</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title" style="justify-content:space-between;display:flex;align-items:center">
+          <span style="display:flex;align-items:center;gap:7px"><i class="fa-solid fa-cubes"></i>Recursos do módulo</span>
+          <button class="btn-add" style="margin:0"><i class="fa-solid fa-plus"></i>Novo recurso</button>
+        </div>
+        <div class="ar">
+          <div class="ai"><i class="fa-regular fa-file-lines"></i></div>
+          <div class="an">Leitura base — Capítulo 1</div>
+          <div class="am">PDF · Tarefa individual</div>
+          <span class="chip ck"><i class="fa-solid fa-check"></i> Concluído</span>
+        </div>
+        <div class="ar">
+          <div class="ai"><i class="fa-regular fa-comments"></i></div>
+          <div class="an">Fórum de discussão inicial</div>
+          <div class="am">Debate assíncrono</div>
+          <span class="chip cp">Pendente</span>
+        </div>
+        <div class="ar">
+          <div class="ai"><i class="fa-regular fa-circle-check"></i></div>
+          <div class="an">Questionário de autoavaliação</div>
+          <div class="am">Correção automática</div>
+          <span class="chip cw"><i class="fa-solid fa-clock"></i> Ag. config.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-add" style="margin-bottom:24px"><i class="fa-solid fa-plus"></i>Adicionar módulo</button>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(1,getTabs()[1])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(3,getTabs()[3])">Próximo — Recursos <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 3 · RECURSOS ═══ -->
+<div class="pane" id="p3" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 4 de 8</div>
+  <h2 class="pg-title">Adicionando recursos</h2>
+  <p class="pg-desc">Dentro de cada módulo, insira as atividades que os alunos deverão realizar. Cada tipo serve a um objetivo pedagógico específico.</p>
+
+  <div class="hl">
+    <div class="hl-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+    <div>
+      <div class="hl-t">Dica pedagógica</div>
+      <div class="hl-d">Varie os tipos ao longo do curso. Combine leituras com fóruns, questionários de verificação e tarefas de produção. A diversidade de formatos sustenta a motivação e atende a diferentes estilos de aprendizagem.</div>
+    </div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-grid-2"></i></span>Tipos disponíveis na plataforma</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content" style="padding-left:20px">
+      <div class="rg" style="margin-top:4px">
+        <div class="rc"><div class="ri"><i class="fa-regular fa-file-lines"></i></div><div><div class="rn">Tarefa</div><div class="rd">Envio de arquivos (PDFs, relatórios). Avaliação individual com prazo.</div></div></div>
+        <div class="rc"><div class="ri"><i class="fa-regular fa-comments"></i></div><div><div class="rn">Fórum</div><div class="rd">Debates assíncronos. Ideal para reflexões coletivas aluno/tutor.</div></div></div>
+        <div class="rc"><div class="ri"><i class="fa-regular fa-circle-check"></i></div><div><div class="rn">Questionário</div><div class="rd">Testes objetivos com correção automática pelo sistema.</div></div></div>
+        <div class="rc"><div class="ri"><i class="fa-regular fa-file-lines"></i></div><div><div class="rn">Glossário</div><div class="rd">Dicionário colaborativo de termos técnicos da disciplina.</div></div></div>
+        <div class="rc"><div class="ri"><i class="fa-solid fa-book-open"></i></div><div><div class="rn">Wiki</div><div class="rd">Produção textual coletiva com histórico de edição completo.</div></div></div>
+        <div class="rc"><div class="ri"><i class="fa-regular fa-file-lines"></i></div><div><div class="rn">Escolha</div><div class="rd">Votações rápidas — ex: horário da Webconf.</div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge" style="background:rgba(59,130,246,.3)"><i class="fa-solid fa-plus" style="font-size:11px"></i></div>
+        <div class="sys-title">Novo Recurso — Módulo 1</div>
+      </div>
+      <button class="btn-del" style="font-size:11px">Remover</button>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-sliders"></i>Configuração</div>
+        <div class="fg2" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Tipo</span><div class="f-in ph">Selecione o tipo... <i class="fa-solid fa-chevron-down"></i></div></div>
+          <div class="fc"><span class="f-lbl">Título</span><div class="f-in ph">Nome visível para o aluno...</div></div>
+        </div>
+        <div class="fg2" style="margin-bottom:16px">
+          <div class="fc"><span class="f-lbl">Data de abertura</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+          <div class="fc"><span class="f-lbl">Data de encerramento</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+        </div>
+        <div style="max-width:50%">
+          <div class="fc"><span class="f-lbl">Método avaliativo</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-align-left"></i>Descrição / Link</div>
+        <div class="fc" style="margin-bottom:12px">
+          <span class="f-lbl">Enunciado / Orientações / Link</span>
+          <textarea class="f-ta ph" rows="4">Descreva a atividade: enunciado, orientações, links de referência. Você pode colar imagens (Ctrl+V) ou usar o botão abaixo.</textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="img-btn"><i class="fa-regular fa-image"></i>Inserir Imagem</div>
+          <span class="img-hint">Ctrl+V para colar · Arraste arquivos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(2,getTabs()[2])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(4,getTabs()[4])">Próximo — Avaliações <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 4 · AVALIAÇÕES ═══ -->
+<div class="pane" id="p4" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 5 de 8</div>
+  <h2 class="pg-title">Avaliações</h2>
+  <p class="pg-desc">Agende as avaliações institucionais. Preencha cada campo com precisão para garantir a implantação correta no AVA.</p>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-file-pdf"></i></span>Envio de provas e banco de questões</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      <p>Para avaliações com <strong>Questionário</strong>, envie o banco de questões em <strong>PDF</strong> como anexo ao abrir o chamado.</p>
+      <p>O PDF garante visualização exata — preserva imagens, fórmulas, gráficos e disposição das alternativas sem desconfigurações.</p>
+      <div class="acc-note"><strong>Senha:</strong> se a prova precisar de senha, informe-a claramente no corpo do chamado ou no PDF. A prova não será publicada sem ela.</div>
+    </div></div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-tag"></i></span>Identificações oficiais de avaliação</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      Ao cadastrar uma avaliação, selecione a identificação correta:
+      <div class="chip-row">
+        <span class="id-chip">Autoavaliação</span>
+        <span class="id-chip">NPC</span>
+        <span class="id-chip">2ª Chamada NPC</span>
+        <span class="id-chip">NEF</span>
+        <span class="id-chip">2ª Chamada NEF</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">5</div>
+        <div class="sys-title">Avaliações</div>
+      </div>
+      <div class="sys-chip">Seção 5/7</div>
+    </div>
+    <div class="sys-body">
+
+      <!-- Autoavaliação -->
+      <div class="sys-eval">
+        <div class="sys-eval-hd">
+          <div class="sys-eval-tag"><i class="fa-solid fa-star"></i>Autoavaliação</div>
+          <button class="sys-eval-del">Remover</button>
+        </div>
+        <div class="sys-eval-bd">
+          <div class="fg2">
+            <div class="fc"><span class="f-lbl">Data de abertura</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+            <div class="fc"><span class="f-lbl">Data de encerramento</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+          </div>
+          <div class="sys-note sn-blue">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>A configuração padrão será aplicada pelo SATE. Caso a sua seja diferente, informe os detalhes no corpo do chamado.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPC -->
+      <div class="sys-eval">
+        <div class="sys-eval-hd">
+          <div class="sys-eval-tag"><i class="fa-solid fa-file-lines"></i>NPC — Nota Parcial de Curso</div>
+          <button class="sys-eval-del">Remover</button>
+        </div>
+        <div class="sys-eval-bd">
+          <div class="fg21" style="grid-template-columns:1fr 2fr;margin-bottom:16px">
+            <div class="fc"><span class="f-lbl">Identificação</span><div class="f-in">NPC <i class="fa-solid fa-chevron-down"></i></div></div>
+            <div class="fc"><span class="f-lbl">Tipo de recurso</span><div class="f-in ph">Prova online, Seminário, Questionário Moodle...</div></div>
+          </div>
+          <div class="fg2" style="margin-bottom:16px">
+            <div class="fc"><span class="f-lbl">Data de abertura</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+            <div class="fc"><span class="f-lbl">Data de encerramento</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+          </div>
+          <div style="max-width:50%;margin-bottom:16px">
+            <div class="fc"><span class="f-lbl">Método avaliativo</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+          </div>
+          <div class="fc" style="margin-bottom:12px">
+            <span class="f-lbl">Descrição / Enunciado / Link</span>
+            <textarea class="f-ta ph" rows="4">Descreva a avaliação: enunciado, critérios, instruções. Se for questionário, informe a senha aqui.</textarea>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+            <div class="img-btn"><i class="fa-regular fa-image"></i>Inserir Imagem</div>
+            <span class="img-hint">Ctrl+V para colar · Arraste arquivos</span>
+          </div>
+          <div class="sys-note sn-amber">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Se for Questionário: informe tentativas, tempo, senha e aleatoriedade. Enunciados extensos devem ser enviados como <strong>PDF em anexo</strong>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEF -->
+      <div class="sys-eval">
+        <div class="sys-eval-hd">
+          <div class="sys-eval-tag"><i class="fa-solid fa-file-contract"></i>NEF — Nota do Exame Final</div>
+          <button class="sys-eval-del">Remover</button>
+        </div>
+        <div class="sys-eval-bd">
+          <div class="fg21" style="grid-template-columns:1fr 2fr;margin-bottom:16px">
+            <div class="fc"><span class="f-lbl">Identificação</span><div class="f-in">NEF <i class="fa-solid fa-chevron-down"></i></div></div>
+            <div class="fc"><span class="f-lbl">Tipo de recurso</span><div class="f-in ph">Prova online, Prova presencial...</div></div>
+          </div>
+          <div class="fg2">
+            <div class="fc"><span class="f-lbl">Data de abertura</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+            <div class="fc"><span class="f-lbl">Data de encerramento</span><div class="f-in ph">Selecione... <i class="fa-solid fa-chevron-down"></i></div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-add"><i class="fa-solid fa-plus"></i>Adicionar avaliação</button>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(3,getTabs()[3])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(5,getTabs()[5])">Próximo — Cálculo de Notas <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 5 · CÁLCULO DE NOTAS ═══ -->
+<div class="pane" id="p5" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 6 de 8</div>
+  <h2 class="pg-title">Cálculo de notas</h2>
+  <p class="pg-desc">Defina como as notas se combinam para gerar a média final. A fórmula deve refletir exatamente o que está no PPC do seu curso.</p>
+
+  <div class="hl">
+    <div class="hl-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+    <div>
+      <div class="hl-t">Aderência ao PPC é obrigatória</div>
+      <div class="hl-d">Não utilize fórmulas de outras disciplinas ou semestres anteriores sem verificar se houve atualização no PPC vigente.</div>
+    </div>
+  </div>
+
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">6</div>
+        <div class="sys-title">Cálculo de Notas</div>
+      </div>
+      <div class="sys-chip">Seção 6/7</div>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-function"></i>Composição das NPCs</div>
+        <div class="fg2" style="margin-bottom:0">
+          <div class="fc"><span class="f-lbl">NPC 1 — composição</span><div class="f-in ph">Ex: Prova online (7,0) + Fórum (3,0)</div></div>
+          <div class="fc"><span class="f-lbl">NPC 2 — composição</span><div class="f-in ph">Ex: Média das atividades (5,0) + Seminário (5,0)</div></div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-equals"></i>Fórmulas</div>
+        <div class="fg1">
+          <div class="fc"><span class="f-lbl">Fórmula da Média Final *</span><textarea class="f-ta ph" rows="2">Ex: ((NPC1 × 5) + (NPC2 × 4) + (Autoavaliação × 1)) / 10</textarea></div>
+          <div class="fc"><span class="f-lbl">Critério de aprovação direta</span><div class="f-in ph">Ex: Média Final ≥ 7,0 — aprovado sem NEF</div></div>
+          <div class="fc"><span class="f-lbl">Fórmula de recuperação (quando houver NEF)</span><div class="f-in ph">Ex: MFR = (MF + NEF) / 2 — aprovado se MFR ≥ 5,0</div></div>
+        </div>
+      </div>
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-chart-pie"></i>Exemplo visual — Modelo B</div>
+        <div class="wg">
+          <div class="wc"><div class="wc-pct">50%</div><div class="wc-name">NPC 1</div><div class="wc-sub">peso 5</div></div>
+          <div class="wc"><div class="wc-pct">40%</div><div class="wc-name">NPC 2</div><div class="wc-sub">peso 4</div></div>
+          <div class="wc"><div class="wc-pct">10%</div><div class="wc-name">Autoavaliação</div><div class="wc-sub">peso 1</div></div>
+        </div>
+        <p style="font-size:11.5px;color:var(--ink5);text-align:center;margin-top:10px">Ilustrativo — substitua pelos valores do PPC do seu curso</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout c-info">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>Em caso de dúvida, consulte a <strong>Coordenação do seu curso</strong> ou o PPC no portal institucional antes de submeter o planejamento.</span>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(4,getTabs()[4])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(6,getTabs()[6])">Próximo — Frequência <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 6 · FREQUÊNCIA ═══ -->
+<div class="pane" id="p6" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 7 de 8</div>
+  <h2 class="pg-title">Frequência</h2>
+  <p class="pg-desc">Distribua a carga horária da disciplina pelas atividades realizadas. Esta tabela alimenta o diário de classe e o cálculo de frequência mínima.</p>
+
+  <div class="callout c-err" style="margin-bottom:24px">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span>A carga horária máxima por atividade é <strong>23 horas</strong>. Entradas acima desse limite serão rejeitadas pelo sistema.</span>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge">7</div>
+        <div class="sys-title">Frequência</div>
+      </div>
+      <div class="sys-chip">Seção 7/7</div>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-table"></i>Tabela de carga horária</div>
+        <div class="freq-box">
+          <div class="freq-hd">
+            <div>Data</div><div>C.H. (0–23h)</div><div>Descrição da atividade</div><div></div>
+          </div>
+          <div class="freq-row">
+            <div class="fcell ph">dd/mm/aaaa <i class="fa-regular fa-calendar"></i></div>
+            <div class="fcell ph">0h</div>
+            <div class="fcell ph">Descrição da atividade...</div>
+            <div class="freq-del"><i class="fa-solid fa-xmark"></i></div>
+          </div>
+          <div class="freq-ft">
+            <button class="btn-add" style="padding:6px 13px"><i class="fa-solid fa-plus"></i>Inserir data</button>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--ink5);font-weight:600">Total:</span>
+              <div class="fcell hi" style="width:80px;justify-content:center;height:36px">0h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-timeline"></i>Linha do tempo — 2026.1</div>
+        <div class="tl">
+          <div class="tl-i done"><div class="tl-d">01 Ago 2026</div><div class="tl-l">Início da disciplina</div><div class="tl-s">Abertura oficial do AVA para os alunos</div></div>
+          <div class="tl-i done"><div class="tl-d">01–15 Ago 2026</div><div class="tl-l">Módulo 1 — Fundamentos da Didática</div><div class="tl-s">Leitura + Fórum de discussão inicial</div></div>
+          <div class="tl-i now"><div class="tl-d">20 Set 2026</div><div class="tl-l">NPC 1 — Avaliação parcial</div><div class="tl-s">Prova online · Abertura 08h / Encerramento 23h59</div></div>
+          <div class="tl-i"><div class="tl-d">15 Nov 2026</div><div class="tl-l">NPC 2 — Avaliação parcial</div><div class="tl-s">Seminário + Portfólio de atividades</div></div>
+          <div class="tl-i"><div class="tl-d">01 Dez 2026</div><div class="tl-l">Autoavaliação</div><div class="tl-s">Período de reflexão discente</div></div>
+          <div class="tl-i"><div class="tl-d">15 Dez 2026</div><div class="tl-l">Fim da disciplina</div><div class="tl-s">Encerramento oficial do AVA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(5,getTabs()[5])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <button class="btn btn-p" onclick="go(7,getTabs()[7])">Próximo — Rascunho <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PANE 7 · RASCUNHO ═══ -->
+<div class="pane" id="p7" role="tabpanel">
+  <div class="pg-eyebrow">Etapa 8 de 8</div>
+  <h2 class="pg-title">Rascunho — salvar e continuar depois</h2>
+  <p class="pg-desc">O sistema permite exportar todo o preenchimento em um arquivo de rascunho (.json) e importá-lo depois. Você não precisa preencher tudo de uma vez.</p>
+
+  <div class="hl">
+    <div class="hl-icon"><i class="fa-solid fa-floppy-disk"></i></div>
+    <div>
+      <div class="hl-t">Por que o rascunho é importante?</div>
+      <div class="hl-d">O planejamento é extenso. Com o rascunho você pode <strong>salvar seu progresso a qualquer momento</strong>, fechar o navegador e retomar exatamente de onde parou — em qualquer computador. Ao finalizar, guarde o rascunho completo junto com o PDF: se precisar ajustar algo no futuro, basta importá-lo, editar e gerar um novo PDF.</div>
+    </div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-file-export"></i></span>Exportar Rascunho — como funciona</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      <p>O botão <strong>Exportar Rascunho</strong> gera um arquivo <strong>.json</strong> com tudo o que você preencheu até o momento — identificação, materiais, módulos, recursos, avaliações, notas e frequência.</p>
+      <ul>
+        <li>Clique em <strong>Exportar Rascunho</strong> a qualquer momento do preenchimento.</li>
+        <li>O arquivo será baixado para o seu computador (ex: <em>planejamento-didatica-2026.json</em>).</li>
+        <li>Guarde-o em local seguro — ele é a sua cópia do trabalho.</li>
+      </ul>
+      <div class="acc-note"><strong>Dica:</strong> exporte o rascunho periodicamente durante preenchimentos longos, como um "salvar" manual. Assim você nunca perde o progresso.</div>
+    </div></div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-file-import"></i></span>Importar Rascunho — retomar o preenchimento</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      <p>O botão <strong>Importar Rascunho</strong> carrega um arquivo .json exportado anteriormente e restaura <strong>todos os campos</strong> exatamente como estavam.</p>
+      <ul>
+        <li>Clique em <strong>Importar Rascunho</strong> e selecione o arquivo .json salvo no seu computador.</li>
+        <li>O sistema preenche automaticamente todas as seções com os dados do arquivo.</li>
+        <li>Continue o preenchimento de onde parou — ou edite o que precisar.</li>
+      </ul>
+      <div class="acc-note"><strong>Atenção:</strong> importar um rascunho substitui o que estiver preenchido na tela no momento. Se tiver dados não salvos, exporte-os antes de importar outro arquivo.</div>
+    </div></div>
+  </div>
+
+  <div class="learn-block">
+    <button class="acc-btn op" onclick="Acc(this)" aria-expanded="true">
+      <span class="acc-left"><span class="acc-icon"><i class="fa-solid fa-flag-checkered"></i></span>Ao finalizar — PDF + rascunho completo</span>
+      <i class="fa-solid fa-chevron-down acc-chev"></i>
+    </button>
+    <div class="acc-body op"><div class="acc-content">
+      <p>Quando terminar todo o planejamento, baixe <strong>os dois arquivos</strong>:</p>
+      <ul>
+        <li><strong>PDF</strong> — o documento oficial para envio ao SATE.</li>
+        <li><strong>Rascunho (.json) totalmente preenchido</strong> — sua cópia editável do planejamento.</li>
+      </ul>
+      <p>No próximo semestre, ou se precisar corrigir qualquer detalhe, basta <strong>importar o rascunho</strong>, ajustar os campos necessários e <strong>gerar um novo PDF</strong> — sem redigitar nada.</p>
+    </div></div>
+  </div>
+
+  <div class="zone-divider">
+    <span class="zone-label"><i class="fa-solid fa-display"></i>Simulação do sistema SATE</span>
+  </div>
+
+  <div class="sys-frame">
+    <div class="sys-topbar">
+      <div class="sys-topbar-left">
+        <div class="sys-badge"><i class="fa-solid fa-floppy-disk" style="font-size:11px"></i></div>
+        <div class="sys-title">Rascunho</div>
+      </div>
+      <div class="sys-chip">Disponível em todas as seções</div>
+    </div>
+    <div class="sys-body">
+      <div class="sys-section">
+        <div class="sys-section-title"><i class="fa-solid fa-arrows-rotate"></i>Botões de rascunho no sistema</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="f-in" style="width:auto;padding:0 18px;font-weight:700;color:var(--navy);cursor:default;gap:8px">
+            <i class="fa-solid fa-file-import" style="color:var(--blue)"></i>&nbsp;Importar Rascunho
+          </div>
+          <div class="f-in" style="width:auto;padding:0 18px;font-weight:700;color:var(--navy);cursor:default;gap:8px">
+            <i class="fa-solid fa-file-export" style="color:var(--blue)"></i>&nbsp;Exportar Rascunho
+          </div>
+        </div>
+        <div class="sys-note sn-blue" style="margin-top:0">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Os botões ficam sempre visíveis no topo do formulário. O fluxo completo: <strong>preencher → exportar → retomar depois com importar → finalizar → baixar PDF + rascunho final</strong>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout c-ok" style="margin-top:24px">
+    <i class="fa-solid fa-circle-check"></i>
+    <span>Guia concluído! Com o rascunho salvo e o PDF gerado, envie o planejamento para <strong>atendimentosate@uece.br</strong>.</span>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-g" onclick="go(6,getTabs()[6])"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+  </div>
+</div>
+
+</div><!-- /shell -->
+<script>
+(function(){
+  var N=8;
+  function getTabs(){return document.querySelectorAll('.tb')}
+  function getPanes(){return document.querySelectorAll('.pane')}
+  function getDots(){return document.querySelectorAll('.sd')}
+
+  function go(i,btn){
+    var ts=getTabs(),ps=getPanes(),ds=getDots();
+    for(var k=0;k<ts.length;k++){
+      ts[k].classList.remove('on');
+      ts[k].setAttribute('aria-selected','false');
+      ts[k].classList.toggle('done',k<i);
+    }
+    if(btn){btn.classList.add('on');btn.setAttribute('aria-selected','true')}
+    for(var j=0;j<ps.length;j++) ps[j].classList.remove('on');
+    var p=document.getElementById('p'+i);
+    if(p) p.classList.add('on');
+    for(var d=0;d<ds.length;d++){
+      ds[d].classList.remove('on','done');
+      if(d<i) ds[d].classList.add('done');
+      else if(d===i) ds[d].classList.add('on');
+    }
+    var bar=document.getElementById('gbar');
+    if(bar) bar.style.width=((i+1)/N*100).toFixed(1)+'%';
+    if(btn) btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
+
+  function Acc(btn){
+    var o=btn.classList.contains('op');
+    btn.classList.toggle('op',!o);
+    btn.setAttribute('aria-expanded',String(!o));
+    btn.nextElementSibling.classList.toggle('op',!o);
+  }
+
+  window.go=go; window.getTabs=getTabs; window.Acc=Acc;
+  document.addEventListener('DOMContentLoaded',function(){
+    var f=getTabs()[0];if(f) go(0,f);
+  });
+}());
+</script>
+</body>
+</html>
